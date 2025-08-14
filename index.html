@@ -1,1 +1,296 @@
-_
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>LifeCoreZIP™ — Human-centered data products</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --brand:#0E3A5F;   /* Navy */
+    --gold:#F2C23E;    /* Accent */
+    --ink:#0B1320;     /* Headings */
+    --muted:#475569;   /* Body */
+    --card:#ffffff;
+    --surface:#fafaf9;
+    --ring:rgba(14,58,95,.10);
+    --radius:18px;
+    --shadow:0 6px 24px rgba(2,6,23,.08), 0 2px 8px rgba(2,6,23,.06);
+
+    --slab:#0B1221;        /* demo banner background */
+    /* unified bubble palette (same everywhere) */
+    --bubble-bg:#152033;   /* dark navy */
+    --bubble-fg:#ffffff;   /* white text */
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--surface);color:var(--ink)}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:24px 20px 56px}
+
+  /* Header */
+  .topbar{
+    position:sticky;top:0;z-index:10;
+    background:linear-gradient(to bottom, rgba(242,194,62,0.22), #fff);
+    border-bottom:1px solid var(--ring);
+    backdrop-filter:saturate(1.05) blur(4px);
+  }
+  .nav{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 20px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand h1{font-size:18px;font-weight:800;margin:0;letter-spacing:.2px}
+  .logo{width:60px;height:60px;display:block}
+  .logo svg{width:100%;height:100%;display:block;shape-rendering:geometricPrecision;text-rendering:optimizeLegibility}
+  .spacer{flex:1}
+  .nav a.link{padding:8px 10px;color:#606b85;border-radius:10px}
+  .nav a.link:hover{background:rgba(2,6,23,.06);color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 14px;border-radius:12px;font-weight:600;border:1px solid transparent;box-shadow:var(--shadow)}
+  .btn.secondary{background:#fff;border-color:var(--ring)}
+  .btn.primary{background:var(--gold);color:#1b1300}
+  .btn.primary:hover{filter:saturate(1.05) brightness(1.02)}
+
+  /* Coming-soon bubble BELOW the button — unified style */
+  .bubble-wrap{position:relative;display:inline-block}
+  .soon-bubble{
+    position:absolute; left:50%; top:100%;
+    transform:translate(-50%,10px);
+    background:var(--bubble-bg); color:var(--bubble-fg);
+    border:2px solid var(--gold);
+    padding:6px 10px; border-radius:999px;
+    box-shadow:0 8px 24px rgba(0,0,0,.35);
+    font-weight:700; font-size:12px; opacity:0; pointer-events:none;
+    transition:opacity .18s ease, transform .18s ease; white-space:nowrap;
+  }
+  .soon-bubble::after{
+    content:""; position:absolute; left:50%; bottom:100%; transform:translateX(-50%);
+    border:8px solid transparent; border-bottom-color:var(--bubble-bg);
+  }
+  .bubble-wrap.show .soon-bubble{opacity:1; transform:translate(-50%,14px)}
+
+  /* Hero / cards / slab */
+  .hero{margin-top:26px;display:grid;gap:14px}
+  .hero h2{font-size:40px;line-height:1.08;margin:0 0 6px;letter-spacing:-.2px}
+  .hero p{color:var(--muted);font-size:16px;margin:0}
+  .pillbar{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+  .pill{background:#fff;border:1px solid var(--ring);padding:10px 16px;border-radius:999px;font-weight:600}
+
+  .grid{display:grid;gap:16px}
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .card{background:var(--card);border:1px solid var(--ring);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 6px;font-size:16px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+
+  .slab{
+    background:var(--slab);
+    color:#fff;border-radius:24px;padding:18px;
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:12px;border:1px solid rgba(255,255,255,.08)
+  }
+  .slab p{margin:0;opacity:.9}
+
+  .faq details{background:#fff;border:1px solid var(--ring);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+  .faq summary{cursor:pointer;font-weight:700}
+  .faq p{color:var(--muted);margin:8px 0 0}
+
+  footer{margin-top:40px;color:#667085;font-size:13px;display:flex;justify-content:space-between;gap:12px}
+
+  @media (max-width:900px){ .cards{grid-template-columns:1fr} .nav .cta{display:none} }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <nav class="nav">
+      <a class="brand" href="#">
+        <!-- LOGO -->
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <path id="arcWord" d="M 30,49 A 31.5,31.5 0 0 1 90,49" />
+            </defs>
+            <path d="M60,12 104,44 90,108 30,108 16,44 Z"
+                  fill="#0E3A5F" stroke="#0E3A5F" stroke-width="10" stroke-linejoin="round"/>
+            <circle cx="60" cy="66" r="33" fill="none" stroke="#F2C23E" stroke-width="4"/>
+            <g fill="#F2C23E" font-family="Inter, Arial, sans-serif" font-weight="800" text-anchor="middle">
+              <text x="60" y="64" font-size="30">LC</text>
+              <text x="60" y="90" font-size="26">ZIP</text>
+            </g>
+            <g transform="rotate(4 60 49)">
+              <text font-family="Inter, Arial, sans-serif" font-weight="700" font-size="12">
+                <textPath href="#arcWord" startOffset="8.0%" fill="#FFFFFF">
+                  LifeCore<tspan fill="#F2C23E" dx="-0.9">ZIP</tspan>
+                </textPath>
+              </text>
+            </g>
+          </svg>
+        </span>
+        <h1>LifeCoreZIP™</h1>
+      </a>
+
+      <div class="spacer"></div>
+      <a class="link" href="#mission">Mission</a>
+      <a class="link" href="#product">Product</a>
+      <a class="link" href="#updates">Updates</a>
+      <a class="link" href="#faq">FAQ</a>
+      <div class="cta">
+        <a class="btn primary js-onboarding" href="#onboarding">Start Onboarding</a>
+      </div>
+    </nav>
+  </div>
+
+  <main class="wrap">
+    <!-- Hero -->
+    <section class="hero" id="mission">
+      <h2>Human-centered data products that move people forward</h2>
+      <p>We design simple, trustworthy tools that turn complex data into confident decisions—starting with RetireSmartZIP™.</p>
+      <div class="pillbar">
+        <span class="pill">Our mission</span>
+        <span class="pill">Get updates</span>
+        <a class="btn primary js-onboarding" href="#onboarding">Start Onboarding</a>
+      </div>
+    </section>
+
+    <!-- Vision / Mission / Values -->
+    <section style="margin-top:24px" id="product">
+      <div class="grid cards">
+        <article class="card"><h3>Vision</h3><p>Clarity for every decision. We build products that remove friction, reduce noise, and highlight what matters.</p></article>
+        <article class="card"><h3>Mission</h3><p>Design-first. Data-true. We deliver fast, verified insights—never bloated, never overwhelmed.</p></article>
+        <article class="card"><h3>Values</h3><p>Trust • Simplicity • Usefulness. Clear language, transparent methods, thoughtful defaults.</p></article>
+      </div>
+    </section>
+
+    <!-- Feature cards -->
+    <section style="margin-top:18px">
+      <div class="grid cards">
+        <article class="card"><h3>Cost of Living, at a glance</h3><p>Groceries, taxes, utilities, and housing trends summarized—quickly compare states and ZIPs.</p></article>
+        <article class="card"><h3>Healthcare access signals</h3><p>Practical proxies like plan availability &amp; premiums—distilled for everyday decisions.</p></article>
+        <article class="card"><h3>Design that reduces noise</h3><p>BI-style visuals that load fast, read clean, and focus attention on what matters.</p></article>
+      </div>
+
+      <!-- Demo banner -->
+      <div class="slab" id="demo" style="margin-top:16px">
+        <div>
+          <strong>Try the state insights demo.</strong>
+          <p>Start with a free, fast preview. Upgrade later for ZIP-level depth and simulations.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <a class="btn secondary" href="state-demo.html">Open Demo</a>
+          <a class="btn primary js-onboarding" href="#onboarding" id="onboarding">Start Onboarding</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why -->
+    <section style="margin-top:24px">
+      <h3 style="margin:0 0 8px">Why LifeCoreZIP™</h3>
+      <div class="grid cards">
+        <article class="card"><h3>Transparent methods</h3><p>Inputs and assumptions are documented. Plain-English notes, not hand-waving.</p></article>
+        <article class="card"><h3>Performance matters</h3><p>Lean HTML/JS front-ends with efficient data pipelines—so pages feel instant.</p></article>
+        <article class="card"><h3>Human-scale defaults</h3><p>Thoughtful presets reduce decision fatigue while keeping power users happy.</p></article>
+      </div>
+    </section>
+
+    <!-- Updates -->
+    <section id="updates" style="margin-top:26px">
+      <h3 style="margin:0">Get product updates</h3>
+      <p style="margin:0;color:var(--muted)">We’ll email only when something genuinely useful ships.</p>
+      <form id="updates-form" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px">
+        <input type="email" id="updates-email" required
+               placeholder="you@email.com"
+               style="height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--ring);min-width:260px">
+        <button class="btn primary" type="submit">Get updates</button>
+      </form>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq" style="margin-top:26px; display:grid; gap:12px">
+      <details><summary>Is RetireSmartZIP™ live?</summary><p>We’re releasing the free state-level demo first, then rolling out ZIP-level analytics and simulations.</p></details>
+      <details><summary>How much will it cost?</summary><p>Free state preview; paid tiers unlock ZIP-level depth, comparison tools, and simulations.</p></details>
+      <details><summary>Can I use this with my advisor?</summary><p>Yes. Our goal is to make conversations faster and clearer—share links or export summaries.</p></details>
+    </section>
+
+    <footer>
+      <div>© 2025 LifeCoreZIP™</div>
+      <nav style="display:flex; gap:14px">
+        <a class="link" href="#mission">Mission</a>
+        <a class="link" href="#product">Product</a>
+        <a class="link" href="#updates">Updates</a>
+        <a class="link" href="#faq">FAQ</a>
+      </nav>
+    </footer>
+  </main>
+
+  <!-- Bubble behavior for onboarding + updates -->
+  <script>
+    (function(){
+      function addBubble(btn, text='Coming soon'){
+        if (!btn || btn.closest('.bubble-wrap')) return;
+        const wrap = document.createElement('span');
+        wrap.className = 'bubble-wrap';
+        btn.parentNode.insertBefore(wrap, btn);
+        wrap.appendChild(btn);
+
+        const bubble = document.createElement('span');
+        bubble.className = 'soon-bubble';
+        bubble.setAttribute('role','status');
+        bubble.setAttribute('aria-live','polite');
+        bubble.textContent = text;
+        wrap.appendChild(bubble);
+
+        const show = () => {
+          wrap.classList.add('show');
+          clearTimeout(wrap._t);
+          wrap._t = setTimeout(()=>wrap.classList.remove('show'), 2200);
+        };
+
+        btn.addEventListener('click', (e)=>{ e.preventDefault(); show(); });
+        wrap._show = show;
+      }
+
+      // All Start Onboarding buttons
+      document.querySelectorAll('.js-onboarding').forEach((el)=>addBubble(el));
+
+      // Get updates form -> show same bubble under the submit button
+      const form = document.getElementById('updates-form');
+      if (form){
+        const btn = form.querySelector('button[type="submit"]');
+        addBubble(btn, 'Coming soon');
+        form.addEventListener('submit', (e)=>{
+          e.preventDefault();
+          const wrap = btn && btn.closest('.bubble-wrap');
+          if (wrap && wrap._show) wrap._show();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
